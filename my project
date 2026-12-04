@@ -1,0 +1,424 @@
+
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aashitha | Digital Marketing Executive Portfolio</title>
+    <!-- Google Fonts: Poppins for clean, modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Color Variables */
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-card: #181818;
+            --gold: #FFD700;
+            --gold-muted: rgba(255, 215, 0, 0.3);
+            --text-light: #f5f5f5;
+            --text-muted: #b0b0b0;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Golden Line Divider Utility */
+        .gold-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            border: none;
+            margin: 40px auto;
+            width: 80%;
+        }
+
+        /* Header / Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: rgba(15, 15, 15, 0.95);
+            border-bottom: 1px solid var(--gold-muted);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 10%;
+            min-height: 85vh;
+            gap: 40px;
+            flex-wrap: wrap-reverse;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+            border-left: 3px solid var(--gold);
+            padding-left: 25px;
+        }
+
+        .hero-content h3 {
+            color: var(--gold);
+            font-weight: 400;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .hero-content .location {
+            font-size: 0.95rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: transparent;
+            color: var(--gold);
+            border: 1.5px solid var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            margin-right: 15px;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        /* Profile Image Container */
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            min-width: 280px;
+        }
+
+        .image-frame {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            padding: 8px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
+            overflow: hidden;
+            background-color: var(--bg-card);
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        /* Sections General */
+        section {
+            padding: 60px 10%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            display: inline-block;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 5px;
+        }
+
+        /* About Section */
+        .about-card {
+            background-color: var(--bg-card);
+            padding: 35px;
+            border-radius: 8px;
+            border: 1px solid var(--gold-muted);
+            position: relative;
+        }
+
+        .about-card p {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* Grid for Education, Skills & Vision */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 25px;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+            border-left: 1px solid #2a2a2a;
+            border-right: 1px solid #2a2a2a;
+            border-bottom: 1px solid #2a2a2a;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .card i {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            text-align: center;
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--gold-muted);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 12px 20px;
+            border: 1px solid var(--gold-muted);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item i {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .contact-item:hover {
+            border-color: var(--gold);
+            background-color: rgba(255, 215, 0, 0.08);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid var(--gold-muted);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero {
+                text-align: center;
+                padding: 50px 6%;
+            }
+            .hero-content {
+                border-left: none;
+                border-top: 3px solid var(--gold);
+                padding-left: 0;
+                padding-top: 20px;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">Aashitha.</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#highlights">Highlights</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h3>Hello, I'm</h3>
+            <h1>Aashitha</h1>
+            <h2>Aspiring Digital Marketing Executive</h2>
+            <p class="location"><i class="fas fa-map-marker-alt"></i> Bengaluru, India</p>
+            <div>
+                <a href="#contact" class="btn-gold">Get In Touch</a>
+                <!-- Replace # with your actual LinkedIn URL -->
+                <a href="https://www.linkedin.com/" target="_blank" class="btn-gold"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="image-frame">
+                <!-- IMPORTANT: Upload your photo to your GitHub repo and name it 'profile.jpg' -->
+                <img src="profile.jpg" alt="Aashitha Profile Photo" onerror="this.src='https://via.placeholder.com/300/181818/FFD700?text=Aashitha'">
+            </div>
+        </div>
+    </section>
+
+    <hr class="gold-line">
+
+    <!-- About Me Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-card">
+            <p>
+                I am an <strong>MBA graduate</strong> based in <strong>Bengaluru</strong> with a deep passion for <strong>Digital Marketing</strong>. As an active listener with strong communication skills, I thrive on understanding audience needs, building meaningful brand connections, and crafting impactful marketing strategies.
+            </p>
+            <p>
+                My long-term vision is to gain hands-on industry mastery in digital growth and launch my own entrepreneurial venture within the next <strong>5 years</strong>.
+            </p>
+        </div>
+    </section>
+
+    <hr class="gold-line">
+
+    <!-- Education, Skills & Vision Section -->
+    <section id="highlights">
+        <h2 class="section-title">Profile Highlights</h2>
+        <div class="grid-container">
+            <div class="card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Education</h3>
+                <p><strong>Master of Business Administration (MBA)</strong><br>Equipped with strong business acumen, market analysis, and strategic management foundations.</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-bullhorn"></i>
+                <h3>Digital Marketing Passion</h3>
+                <p>Focused on brand storytelling, social media strategy, content marketing, and customer engagement in the digital landscape.</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-comments"></i>
+                <h3>Core Strengths</h3>
+                <p>Active listener with clear, persuasive communication skills—bridging the gap between customer insights and business goals.</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-rocket"></i>
+                <h3>5-Year Vision</h3>
+                <p>Committed to mastering digital marketing execution today to build and scale my own business venture in 5 years.</p>
+            </div>
+        </div>
+    </section>
+
+    <hr class="gold-line">
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-box">
+            <p>Looking to connect, collaborate, or discuss opportunities in Digital Marketing? Feel free to reach out!</p>
+            <div class="contact-links">
+                <a href="mailto:aashithantry@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>aashithantry@gmail.com</span>
+                </a>
+                <!-- Replace the href below with your exact LinkedIn profile URL -->
+                <a href="https://www.linkedin.com/" target="_blank" class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn Profile</span>
+                </a>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Bengaluru, Karnataka</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Aashitha. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
